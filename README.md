@@ -28,10 +28,15 @@ crumpet-display/
 - 1× `S8050` NPN transistor (or `BC547` / `2N2222` / `2N3904`)
 - 2× `4.7 kΩ` resistors (or `12 kΩ`) for the `1.8 V → 3.3 V` shifter
 - 3× `12 kΩ` (or `10 kΩ`) pull resistors (`RST`, `GPIO0`, `GPIO15`)
-- Clean `3.3 V` supply (~100 mA minimum)
+- `3.3 V` power tapped from Crumpet `TP22` (verify `3.3 V` with a multimeter on your board revision; Wi-Fi is off so total draw is ~60–80 mA)
 - `3.3 V` USB-UART adapter (e.g. `CP2104`) for initial ESP8266 flashing
 
 ## Wiring
+
+### Power (`+3.3 V` / `GND`)
+
+- `+3.3 V`: tapped directly from Crumpet **`TP22`** (powers the `ESP8266MOD`, `ST7735`, and the `S8050` collector pull-up).
+- `GND`: shared ground across Crumpet, `ESP8266MOD`, and `ST7735`.
 
 ### 1.8 V → 3.3 V Level Shifter (`S8050`, flat face front, legs down: `E - B - C`)
 
@@ -39,14 +44,14 @@ crumpet-display/
 |---|---|
 | Left (`E`) | Crumpet `TM45` (`1.8 V` UART0 TX) |
 | Middle (`B`) | `4.7 kΩ` (or `12 kΩ`) → Crumpet `TM54` (`1.8 V`) |
-| Right (`C`) | `4.7 kΩ` (or `12 kΩ`) → `+3.3 V` **and** `ESP8266 RXD0` |
+| Right (`C`) | `4.7 kΩ` (or `12 kΩ`) → `+3.3 V` (`TP22`) **and** `ESP8266 RXD0` |
 | Ground | Shared `GND` across Crumpet, `ESP8266MOD`, and `ST7735` |
 
 ### `ESP8266MOD` Straps (`3.3 V` only, never `5 V`)
 
 | Pin | Run mode | Flash mode |
 |---|---|---|
-| `VCC` | `+3.3 V` | `+3.3 V` (use stable 3.3 V supply) |
+| `VCC` | `+3.3 V` (`TP22`) | External `3.3 V` supply (disconnect from Dot while flashing) |
 | `GND` | `GND` | `GND` |
 | `EN` | `+3.3 V` | `+3.3 V` |
 | `RST` | `12 kΩ` → `+3.3 V` | `12 kΩ` → `+3.3 V` (tap to `GND` to reset) |
